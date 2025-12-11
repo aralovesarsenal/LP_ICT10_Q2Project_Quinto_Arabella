@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Academy Clubs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --soft-blue: #e6f2ff;
+      --pastel-blue: #9fc9ff;
+      --muted-grey: #f4f6f8;
+      --accent: #7fb3ff;
+      --card-border: #e0e7ef;
+    }
+    body{
+      background: linear-gradient(180deg, var(--soft-blue), #fbfdff 60%);
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #243044;
+    }
+    .info-container{
+      background: linear-gradient(180deg, #ffffff, var(--muted-grey));
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(36,48,68,0.08);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    h1, h3{ color: #1f3a66; }
+    #club_info{
+      font-size: 1.05rem;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(127,179,255,0.08);
+      border: 1px solid rgba(127,179,255,0.12);
+      color: #123152;
+      min-height: 48px;
+    }
+  </style>
+</head>
+<body>
+ 
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Lumina Academy</a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="calculate_gwa.html">Grade Calculator</a>
+        <a class="nav-link" href="clubs.html">Clubs</a>
+      </div>
+    </div>
+  </nav>
+
+ 
+  <div class="container py-5">
+    <div class="info-container">
+      <h1 class="text-primary mb-3">School Club Information</h1>
+      <div class="mb-3">
+        <label for="club_select" class="form-label">Select a Club</label>
+        <select id="club_select" class="form-select">
+          <option value="Robotics">Robotics Club</option>
+          <option value="Dance">Dance Club</option>
+          <option value="Music">Music Club</option>
+          <option value="Debate">Debate Society</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="show_info()">Show Club Information</button>
+      <div id="club_info" class="mt-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const clubs = {
+      Robotics: {
+        description: "Design, build, and program robots for competitions.",
+        time: "Every Tuesday 3:45–5:30 PM",
+        location: "Computer Lab",
+        advisor: "Ms. Pasco",
+        members: 13,
+        category: "Academic"
+      },
+      Dance: {
+        description: "Express creativity through movement and choreography.",
+        time: "Fridays 4:00–6:00 PM",
+        location: "Gym",
+        advisor: "Mr. Cruz",
+        members: 20,
+        category: "Arts"
+      },
+      Music: {
+        description: "Perform and compose music across genres.",
+        time: "Wednesdays 3:30–5:00 PM",
+        location: "Music Room",
+        advisor: "Ms. Reyes",
+        members: 15,
+        category: "Arts"
+      },
+      Debate: {
+        description: "Sharpen critical thinking and public speaking skills.",
+        time: "Mondays 4:00–5:30 PM",
+        location: "Lecture Hall",
+        advisor: "Mr. Santos",
+        members: 12,
+        category: "Academic"
+      }
+    };
+
+    function show_info() {
+      const selected = document.getElementById("club_select").value;
+      const info = clubs[selected];
+      document.getElementById("club_info").innerHTML = `
+        <h3>${selected} Club</h3>
+        <p><strong>Description:</strong> ${info.description}</p>
+        <p><strong>Meeting Time:</strong> ${info.time}</p>
+        <p><strong>Location:</strong> ${info.location}</p>
+        <p><strong>Advisor:</strong> ${info.advisor}</p>
+        <p><strong>Number of Members:</strong> ${info.members}</p>
+        <p><strong>Category:</strong> ${info.category}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
